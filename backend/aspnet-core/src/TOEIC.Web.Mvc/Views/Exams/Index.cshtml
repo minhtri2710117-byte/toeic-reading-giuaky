@@ -1,0 +1,92 @@
+@using TOEIC.Web.Startup
+@{
+    ViewBag.Title = "Đề thi TOEIC";
+    ViewBag.CurrentPageName = PageNames.Exams;
+}
+@section styles
+{
+    <link href="~/css/exam.css" rel="stylesheet" asp-append-version="true" />
+}
+@section scripts
+{
+    <script src="~/view-resources/Views/Exams/Index.js" asp-append-version="true"></script>
+}
+<section class="content pt-3">
+    <div class="container-fluid">
+        <div class="page-hero">
+            <h1><i class="fas fa-file-word mr-2"></i> Quản lý đề thi TOEIC Reading</h1>
+            <p>Tải lên file Word đã gắn bộ thẻ (Tags) để tạo đề thi. Hệ thống kiểm tra toàn bộ file; chỉ lưu khi file đúng định dạng.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-5">
+                <div class="card">
+                    <div class="card-header"><i class="fas fa-cloud-upload-alt text-primary"></i> Tạo đề thi từ file Word</div>
+                    <div class="card-body">
+                        <label class="drop-zone d-block mb-3" id="DropZone" for="ExamFile">
+                            <i class="fas fa-file-upload"></i>
+                            <div class="mt-2">Kéo thả hoặc bấm để chọn file <b>.docx</b></div>
+                            <div class="file-name" id="FileName"></div>
+                        </label>
+                        <input type="file" id="ExamFile" accept=".docx" class="d-none" />
+                        <button type="button" class="btn btn-primary btn-block" id="UploadButton" disabled>
+                            <i class="fas fa-upload"></i> Tải lên &amp; tạo đề thi
+                        </button>
+                        <a class="btn btn-link btn-block" href="~/samples/TOEIC_Reading_Test1_2380602324.docx" download>
+                            <i class="fas fa-download"></i> Tải file Word mẫu (đã gắn thẻ)
+                        </a>
+                        <hr />
+                        <div class="small text-muted">
+                            Thẻ có dạng <code>[2380602324_TÊNTHẺ]</code>:
+                            <code>EXAM</code>, <code>PART</code>, <code>GROUP</code>, <code>PASSAGE</code>, <code>QUESTION</code>,
+                            <code>ANSWER</code>, <code>CORRECT</code>, <code>HINT</code>, <code>SHUFFLE_Q</code>, <code>SHUFFLE_A</code>...
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="card" id="ResultCard" style="display:none">
+                    <div class="card-header" id="ResultTitle"></div>
+                    <div class="card-body" id="ResultBody"></div>
+                </div>
+                <div class="card" id="TipCard">
+                    <div class="card-header"><i class="fas fa-list-check text-primary"></i> Hệ thống sẽ từ chối file khi</div>
+                    <div class="card-body">
+                        <ul class="mb-0">
+                            <li>Thiếu thẻ (EXAM, PART, QUESTION, ANSWER, CORRECT, END_EXAM...) hoặc sai mã sinh viên.</li>
+                            <li>Câu hỏi thiếu đáp án (phải đủ A–D) hoặc thiếu đáp án đúng.</li>
+                            <li>Sai số thứ tự câu (phải liên tục 101–200) hoặc sai số câu mỗi Part (30 / 16 / 54).</li>
+                            <li>Nội dung câu hỏi (kèm đáp án) bị trùng lặp; bài đọc Part 6 thiếu chỗ trống.</li>
+                        </ul>
+                        <div class="mt-2 text-muted small">Khi có lỗi, toàn bộ file bị hủy - <b>không lưu gì vào CSDL</b> - và danh sách lỗi được hiển thị để sửa file.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-2">
+            <div class="card-header d-flex justify-content-between">
+                <span><i class="fas fa-folder-open text-primary"></i> Danh sách đề thi đã import</span>
+                <button class="btn btn-sm btn-outline-secondary" id="RefreshButton"><i class="fas fa-sync-alt"></i> Làm mới</button>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="ExamTable">
+                        <thead>
+                            <tr>
+                                <th>Tên đề thi</th>
+                                <th>Thời gian</th>
+                                <th>Số câu</th>
+                                <th>Trạng thái</th>
+                                <th>Lượt thi</th>
+                                <th>Ngày tạo</th>
+                                <th style="width:330px">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

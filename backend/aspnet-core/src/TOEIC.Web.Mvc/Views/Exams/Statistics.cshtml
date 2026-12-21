@@ -1,0 +1,50 @@
+@using TOEIC.Web.Startup
+@{
+    ViewBag.Title = "Thống kê & phân tích";
+    ViewBag.CurrentPageName = PageNames.Statistics;
+}
+@section styles
+{
+    <link href="~/css/exam.css" rel="stylesheet" asp-append-version="true" />
+}
+@section scripts
+{
+    <script>window.EXAM_ID = @ViewBag.ExamId;</script>
+    <script src="~/view-resources/Views/Exams/Statistics.js" asp-append-version="true"></script>
+}
+<section class="content pt-3">
+    <div class="container-fluid">
+        <div class="page-hero">
+            <h1><i class="fas fa-chart-bar mr-2"></i> Thống kê &amp; phân tích</h1>
+            <p>Số lượt làm bài của từng đề, điểm trung bình và Top 10 câu hỏi nhiều sinh viên làm sai nhất.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Tổng hợp theo đề thi</div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="OverviewTable">
+                        <thead><tr><th>Đề thi</th><th>Trạng thái</th><th class="text-center">Số lượt làm bài</th><th class="text-center">Số câu đúng TB</th><th class="text-center">Điểm TB (5-495)</th><th></th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="DetailBox" style="display:none">
+            <h4 class="mt-4 mb-3" id="DetailTitle"></h4>
+            <div class="row" id="DetailCards"></div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-triangle-exclamation text-danger"></i> Top 10 câu hỏi sinh viên làm sai nhiều nhất</div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0" id="WrongTable">
+                            <thead><tr><th>#</th><th>Câu</th><th>Part</th><th>Nội dung</th><th class="text-center">Đáp án đúng</th><th class="text-center">Số lượt sai</th><th class="text-center">Bỏ qua</th><th style="width:170px">Tỉ lệ sai</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

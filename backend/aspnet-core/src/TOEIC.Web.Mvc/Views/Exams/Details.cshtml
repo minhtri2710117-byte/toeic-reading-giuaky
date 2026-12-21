@@ -1,0 +1,102 @@
+@using TOEIC.Web.Startup
+@{
+    ViewBag.Title = "Xem trước đề thi";
+    ViewBag.CurrentPageName = PageNames.Exams;
+}
+@section styles
+{
+    <link href="~/css/exam.css" rel="stylesheet" asp-append-version="true" />
+}
+@section scripts
+{
+    <script>window.EXAM_ID = @ViewBag.ExamId;</script>
+    <script src="~/view-resources/Views/Exams/Details.js" asp-append-version="true"></script>
+}
+<section class="content pt-3">
+    <div class="container-fluid">
+        <div class="page-hero d-flex flex-wrap justify-content-between align-items-center">
+            <div>
+                <h1 id="ExamName">Đang tải...</h1>
+                <p id="ExamMeta"></p>
+            </div>
+            <div id="ExamActions" class="mt-2"></div>
+        </div>
+
+        <div id="ReadonlyNote" class="exam-readonly-note" style="display:none">
+            <i class="fas fa-lock"></i> Đề thi đang mở cho sinh viên thi nên không thể chỉnh sửa. Bấm <b>Đóng ca thi</b> để sửa nội dung.
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+            <div class="part-tabs" id="PartTabs"></div>
+            <div class="input-group" style="max-width:340px">
+                <div class="input-group-prepend"><span class="input-group-text"><i class="fas fa-search"></i></span></div>
+                <input type="text" id="SearchBox" class="form-control" placeholder="Tìm trong đề (rà soát chính tả)..." spellcheck="true" />
+            </div>
+        </div>
+
+        <div id="PartContent"></div>
+    </div>
+</section>
+
+<!-- Sửa thông tin đề -->
+<div class="modal fade" id="InfoModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title">Sửa thông tin đề thi</h5><button type="button" class="close" data-bs-dismiss="modal">&times;</button></div>
+            <div class="modal-body">
+                <div class="form-group"><label>Tên đề thi</label><input class="form-control" id="InfoName" maxlength="256" spellcheck="true" /></div>
+                <div class="form-group"><label>Thời gian làm bài (phút)</label><input class="form-control" id="InfoDuration" type="number" min="1" max="300" /></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" id="InfoSave">Lưu</button></div>
+        </div>
+    </div>
+</div>
+
+<!-- Sửa Part -->
+<div class="modal fade" id="PartModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="PartModalTitle">Sửa Part</h5><button type="button" class="close" data-bs-dismiss="modal">&times;</button></div>
+            <div class="modal-body">
+                <div class="form-group"><label>Hướng dẫn làm bài (Directions)</label><textarea class="form-control" id="PartDirections" rows="5" spellcheck="true"></textarea></div>
+                <div class="form-check"><input type="checkbox" class="form-check-input" id="PartShuffle" /><label class="form-check-label" for="PartShuffle">Cho phép hoán vị câu hỏi (Part 5) / nhóm bài đọc (Part 6, 7)</label></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" id="PartSave">Lưu</button></div>
+        </div>
+    </div>
+</div>
+
+<!-- Sửa bài đọc -->
+<div class="modal fade" id="GroupModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title">Sửa bài đọc</h5><button type="button" class="close" data-bs-dismiss="modal">&times;</button></div>
+            <div class="modal-body">
+                <div class="form-group"><label>Tiêu đề nhóm (sau "refer to")</label><input class="form-control" id="GroupTitle" spellcheck="true" /></div>
+                <div class="form-group">
+                    <label>Nội dung bài đọc (HTML đơn giản)</label>
+                    <textarea class="form-control" id="GroupHtml" rows="14" spellcheck="true" style="font-family:Consolas,monospace;font-size:.88rem"></textarea>
+                    <small class="text-muted" id="GroupHint">Chỗ trống của Part 6 viết là <code>[[131]]</code>. Có thể dùng thẻ &lt;p&gt;, &lt;strong&gt;, &lt;table&gt;, &lt;ul&gt;, &lt;img&gt;.</small>
+                </div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" id="GroupSave">Lưu</button></div>
+        </div>
+    </div>
+</div>
+
+<!-- Sửa câu hỏi -->
+<div class="modal fade" id="QuestionModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header"><h5 class="modal-title" id="QuestionModalTitle">Sửa câu hỏi</h5><button type="button" class="close" data-bs-dismiss="modal">&times;</button></div>
+            <div class="modal-body">
+                <div class="form-group"><label>Nội dung câu hỏi</label><textarea class="form-control" id="QContent" rows="3" spellcheck="true"></textarea></div>
+                <label>Các đáp án (chọn nút tròn cho đáp án đúng)</label>
+                <div id="QOptions"></div>
+                <div class="form-group mt-3"><label>Gợi ý / giải thích</label><textarea class="form-control" id="QHint" rows="3" spellcheck="true"></textarea></div>
+                <div class="form-check"><input type="checkbox" class="form-check-input" id="QShuffle" /><label class="form-check-label" for="QShuffle">Cho phép hoán vị đáp án</label></div>
+            </div>
+            <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button class="btn btn-primary" id="QSave">Lưu</button></div>
+        </div>
+    </div>
+</div>

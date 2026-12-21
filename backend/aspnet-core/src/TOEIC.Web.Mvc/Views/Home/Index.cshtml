@@ -1,0 +1,40 @@
+@using TOEIC.Web.Startup
+@{
+    ViewBag.Title = "Tổng quan";
+    ViewBag.CurrentPageName = PageNames.Home;
+}
+@section styles
+{
+    <link href="~/css/exam.css" rel="stylesheet" asp-append-version="true" />
+}
+@section scripts
+{
+    <script src="~/view-resources/Views/Home/Dashboard.js" asp-append-version="true"></script>
+}
+<section class="content pt-3">
+    <div class="container-fluid">
+        <div class="page-hero">
+            <h1>Hệ thống thi TOEIC Reading</h1>
+            <p>Website dành cho giảng viên: import đề từ file Word, rà soát nội dung, xuất bản ca thi và theo dõi kết quả của sinh viên.</p>
+        </div>
+        <div class="row" id="HomeCards"></div>
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="card">
+                    <div class="card-header">Các đề thi gần đây</div>
+                    <div class="card-body p-0"><table class="table mb-0" id="RecentTable"><tbody></tbody></table></div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card">
+                    <div class="card-header">Bắt đầu nhanh</div>
+                    <div class="card-body">
+                        <a class="btn btn-primary btn-block mb-2" href="~/Exams"><i class="fas fa-file-upload"></i> Import đề thi từ file Word</a>
+                        <a class="btn btn-outline-primary btn-block mb-2" href="~/Exams/Statistics"><i class="fas fa-chart-bar"></i> Xem thống kê kết quả</a>
+                        <div class="small text-muted mt-3">Quy trình: Import file Word &rarr; Xem trước &amp; chỉnh sửa &rarr; Xuất bản (cho phép thi) &rarr; Sinh viên thi trên ứng dụng di động &rarr; Thống kê.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,21 @@
+# build output
+**/bin/
+**/obj/
+**/node_modules/
+**/.vs/
+*.user
+
+# generated web assets (tạo lại bằng npm install + npx gulp buildDev)
+backend/aspnet-core/src/TOEIC.Web.Mvc/wwwroot/libs/
+backend/aspnet-core/src/TOEIC.Web.Mvc/wwwroot/dist/
+backend/aspnet-core/src/TOEIC.Web.Mvc/wwwroot/view-resources/Views/_Bundles/
+backend/aspnet-core/src/TOEIC.Web.Mvc/wwwroot/exam-images/
+backend/aspnet-core/src/*/App_Data/Logs/
+backend/aspnet-core/src/*/Logs/
+
+# flutter
+frontend/.dart_tool/
+frontend/build/
+frontend/.flutter-plugins*
+frontend/android/.gradle/
+frontend/android/local.properties
